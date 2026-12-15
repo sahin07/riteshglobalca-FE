@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy | Ritesh Arora & Associates',
   description:
     'How Ritesh Arora & Associates collects, uses, and protects your personal information.',
+  alternates: { canonical: 'https://riteshglobalca.com/privacy' },
 }
 
 export default function PrivacyPage() {

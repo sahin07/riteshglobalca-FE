@@ -43,7 +43,17 @@ function Avatar({ name, url }: { name: string; url?: string | null }) {
     .toUpperCase()
 
   if (url) {
-    return <img src={url} alt={name} className="h-16 w-16 rounded-full object-cover ring-4 ring-white shadow-md" />
+    return (
+      <img
+        src={url}
+        alt={name}
+        width={64}
+        height={64}
+        loading="lazy"
+        decoding="async"
+        className="h-16 w-16 rounded-full object-cover ring-4 ring-white shadow-md"
+      />
+    )
   }
 
   return (
@@ -82,10 +92,12 @@ export function SharedTestimonials({
         <div className="mb-12 text-center">
           {logoSrc ? (
             <img
-              src={logoSrc}
+              src={logoSrc.replace(/\.png$/i, '.webp')}
               alt={badge}
-              width={1004}
-              height={413}
+              width={280}
+              height={115}
+              loading="lazy"
+              decoding="async"
               className="mx-auto mb-4 h-14 w-auto md:h-16"
             />
           ) : (

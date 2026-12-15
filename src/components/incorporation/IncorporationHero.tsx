@@ -1,5 +1,4 @@
-import Link from 'next/link'
-import { Button } from '@/components/Button'
+import { withWebpRequired } from '@/lib/media'
 
 export function IncorporationHero() {
     return (
@@ -7,9 +6,13 @@ export function IncorporationHero() {
             {/* Background Image */}
             <div className="absolute inset-0">
                 <img 
-                    src="/images/pricing/pricing-hero.png" 
-                    alt="Company Incorporation" 
+                    src={withWebpRequired('/images/pricing/pricing-hero.png')}
+                    alt=""
+                    width={1920}
+                    height={800}
+                    decoding="async"
                     className="w-full h-full object-cover object-center mix-blend-overlay opacity-80"
+                    aria-hidden="true"
                 />
             </div>
 

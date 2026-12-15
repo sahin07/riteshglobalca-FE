@@ -1,3 +1,4 @@
+import { Metadata } from 'next'
 import { ServiceHero } from '@/components/ServiceHero'
 import { ServicesCardsGrid } from '@/components/shared/ServicesCardsGrid'
 import { SharedTestimonials } from '@/components/shared/SharedTestimonials'
@@ -5,10 +6,12 @@ import { SharedFAQ } from '@/components/shared/SharedFAQ'
 import { getMainModules, getServicesPage, getStrapiMedia } from '@/lib/strapi'
 import { getSharedServicesSections } from '@/lib/sharedServicesSections'
 import { moduleHref } from '@/lib/serviceHierarchy'
+import { canonicalAlternates, safeBrochureOrContactLink } from '@/lib/seo'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Services | Ritesh Arora & Associates',
   description: 'Expert CA services including Incorporation, GST, Tax Advisory, and Audits.',
+  alternates: canonicalAlternates('/services'),
 }
 
 export default async function ServicesPage() {
@@ -42,6 +45,15 @@ export default async function ServicesPage() {
 
   const cards = moduleCards.length > 0 ? moduleCards : fallbackCards
 
+  // D03: /brochure.pdf is 404 — don't link to it until a real PDF is uploaded
+  const rawSecondaryLink = pageData?.secondaryButtonLink || '/contact'
+  const secondaryLink = safeBrochureOrContactLink(rawSecondaryLink)
+  const brochureBroken =
+    /brochure\.pdf|\/brochure$/i.test(rawSecondaryLink) && secondaryLink === '/contact'
+  const secondaryText = brochureBroken
+    ? 'Talk to a CA'
+    : pageData?.secondaryButtonText || 'Talk to a CA'
+
   return (
     <main className="flex min-h-screen flex-col bg-white">
       <ServiceHero
@@ -53,8 +65,8 @@ export default async function ServicesPage() {
         backgroundImage={getStrapiMedia(pageData?.heroBackgroundImage?.url)}
         primaryButtonText={pageData?.primaryButtonText || 'Book free consultation'}
         primaryButtonLink={pageData?.primaryButtonLink || '/contact'}
-        secondaryButtonText={pageData?.secondaryButtonText || 'Download Brochure'}
-        secondaryButtonLink={pageData?.secondaryButtonLink || '/contact'}
+        secondaryButtonText={secondaryText}
+        secondaryButtonLink={secondaryLink}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
       />
 

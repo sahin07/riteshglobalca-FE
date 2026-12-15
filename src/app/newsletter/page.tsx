@@ -5,6 +5,7 @@ import { fetchNewsletterPageData } from '@/data/strapi'
 import { getGoogleReviewsData } from '@/lib/googleReviews'
 import { ArticlePdfGrid } from '@/components/articles/ArticlePdfGrid'
 import { getArticlesPageContent, getPdfArticles } from '@/lib/articles'
+import { canonicalAlternates } from '@/lib/seo'
 
 // Dynamically generate SEO Metadata using the CMS SEO fields
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,7 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!seo) {
     return {
       title: 'Newsletter | Ritesh Arora & Associates',
-      description: 'Subscribe to stay informed about GST changes, tax deadlines, and compliance alerts.'
+      description: 'Subscribe to stay informed about GST changes, tax deadlines, and compliance alerts.',
+      alternates: canonicalAlternates('/newsletter'),
     };
   }
 
@@ -22,9 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.metaTitle,
     description: seo.metaDescription,
     keywords: seo.keywords,
-    alternates: {
-      canonical: seo.canonicalURL || undefined
-    },
+    alternates: canonicalAlternates('/newsletter', seo.canonicalURL || seo.canonicalUrl),
     robots: seo.metaRobots || undefined
   };
 }

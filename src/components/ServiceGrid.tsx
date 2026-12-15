@@ -11,48 +11,48 @@ export function ServiceGrid({ services: fetchedServices }: ServiceGridProps) {
         {
             title: 'Company Incorporation',
             desc: 'Register your business with complete documentation, compliance, and startup support.',
-            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (1).png',
+            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (1).webp',
             href: '/services/company-incorporation'
         },
         {
             title: 'GST Registration & Filing',
             desc: 'End-to-end GST registration, timely filing, reconciliation, and expert dispute handling.',
-            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (2).png',
+            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (2).webp',
             href: '/services/gst-registration-filing'
         },
         {
             title: 'Income Tax Advisory',
             desc: 'Professional tax planning, return filing, and year-round compliance management.',
-            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (3).png',
+            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (3).webp',
             href: '/services/income-tax-advisory'
         },
         {
             title: 'Accounting & Bookkeeping',
             desc: 'Monthly bookkeeping, financial reporting, and accurate ledger management.',
-            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (4).png',
+            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (4).webp',
             href: '/services/accounting-bookkeeping'
         },
         {
             title: 'Audit & Assurance',
             desc: 'Internal, statutory, and compliance audits with actionable insights and transparency.',
-            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2.png',
+            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2.webp',
             href: '/services/audit-assurance'
         },
         {
             title: 'Business Compliance Management',
             desc: 'End-to-end ROC, MCA, and statutory compliance management to keep your business legally protected.',
-            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (1).png', // Re-used for now
+            image: '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (1).webp', // Re-used for now
             href: '/services/business-compliance-management'
         },
     ]
 
     const fallbackImages = [
-        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (1).png',
-        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (2).png',
-        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (3).png',
-        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (4).png',
-        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2.png',
-        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (1).png'
+        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (1).webp',
+        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (2).webp',
+        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (3).webp',
+        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (4).webp',
+        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2.webp',
+        '/images/services/Gemini_Generated_Image_f9dqq0f9dqq0f9dq 2 (1).webp'
     ]
 
     const services = fetchedServices && fetchedServices.length > 0
@@ -80,7 +80,7 @@ export function ServiceGrid({ services: fetchedServices }: ServiceGridProps) {
                         <div key={idx} className="group rounded-[8px] overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 bg-[#0b293d] flex flex-col h-full">
                             {/* Image Area */}
                             <div className="h-[220px] w-full relative overflow-hidden bg-slate-200 shrink-0">
-                                <img src={s.image} alt={s?.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                <img src={s.image} alt={s?.title} width={640} height={480} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                             </div>
 
                             <div className="p-6 md:p-8 flex-1 flex flex-col">

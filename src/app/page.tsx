@@ -17,6 +17,8 @@ import { GoogleReviewsBadge } from '@/components/shared/GoogleReviewsBadge'
 import { getMainModules, getServiceCategories } from '@/lib/strapi'
 import { categoriesForModule, categoryHref } from '@/lib/serviceHierarchy'
 import { plainTextFromHtml } from '@/lib/serviceContent'
+import { selfCanonical } from '@/lib/seo'
+import { withWebpRequired } from '@/lib/media'
 
 const HOME_SERVICES_MODULE_SLUG = 'india-practice'
 
@@ -36,15 +38,15 @@ const CATEGORY_THUMBNAILS = new Set([
   'epfo-labour-law-compliance',
 ])
 
-// Homepage SEO (source of truth for /)
+// Homepage SEO (source of truth for /) — D08 titles/meta from Technical Audit
 const HOME_SEO = {
-  title: 'Chartered Accountancy Firm in India | Ritesh Arora & Associates',
+  title: 'Chartered Accountant in Amritsar | Ritesh Arora & Associates',
   description:
-    'Ritesh Arora & Associates is a multidisciplinary Chartered Accountancy firm delivering comprehensive audit, taxation, GST, company incorporation, and business advisory services.',
+    'Trusted CA firm in Amritsar for audit, income tax, GST and company registration. Talk to Ritesh Arora & Associates today.',
   keywords: [
-    'Chartered Accountant in India',
-    'CA firm India',
-    'GST registration and filing',
+    'Chartered Accountant in Amritsar',
+    'CA firm Amritsar',
+    'GST registration Amritsar',
     'income tax advisory',
     'company incorporation',
     'audit and assurance',
@@ -60,12 +62,12 @@ export async function generateMetadata(): Promise<Metadata> {
     description: HOME_SEO.description,
     keywords: HOME_SEO.keywords,
     alternates: {
-      canonical: 'https://riteshglobalca.com',
+      canonical: selfCanonical('/'),
     },
     openGraph: {
       title: HOME_SEO.title,
       description: HOME_SEO.description,
-      url: 'https://riteshglobalca.com',
+      url: selfCanonical('/'),
       type: 'website',
     },
     twitter: {
@@ -95,7 +97,7 @@ export default async function Page() {
     primaryButtonLink: cmsData?.heroPrimaryButtonLink,
     secondaryButtonText: cmsData?.heroSecondaryButtonText,
     secondaryButtonLink: cmsData?.heroSecondaryButtonLink,
-    backgroundImage: '/images/home-hero.jpg',
+    backgroundImage: withWebpRequired('/images/home-hero.jpg'),
   };
 
   // 2. Map Services section to the India Practice categories
@@ -107,7 +109,9 @@ export default async function Page() {
     ? categoriesForModule(categories, servicesModule.id).map((cat) => ({
       title: cat.title,
       href: categoryHref(servicesModule.slug, cat.slug),
-      image: CATEGORY_THUMBNAILS.has(cat.slug) ? `/images/services/categories/${cat.slug}.jpg` : null,
+      image: CATEGORY_THUMBNAILS.has(cat.slug)
+        ? withWebpRequired(`/images/services/categories/${cat.slug}.jpg`)
+        : null,
       description:
         plainTextFromHtml(cat.intro) ||
         plainTextFromHtml(cat.description) ||
@@ -217,10 +221,12 @@ export default async function Page() {
           <section className="py-12 sm:py-16 md:py-20 bg-slate-50">
             <div className="container-prose text-center mb-8 sm:mb-12">
               <img
-                src="/images/google-reviews-logo.png"
+                src={withWebpRequired('/images/google-reviews-logo.png')}
                 alt="Google Reviews"
-                width={1004}
-                height={413}
+                width={280}
+                height={115}
+                loading="lazy"
+                decoding="async"
                 className="mx-auto mb-4 h-14 w-auto md:h-16"
               />
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-dark">

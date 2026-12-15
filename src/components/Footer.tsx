@@ -40,8 +40,12 @@ export function Footer({ className, footer }: { className?: string, footer?: Str
           <div className="md:col-span-4 lg:col-span-4 text-center md:text-left">
             <Link href="/" className="inline-block mb-5">
               <img
-                src="/images/Asset%2017@4x.png"
+                src="/images/Asset%2017@4x.webp"
                 alt={brandName}
+                width={220}
+                height={80}
+                loading="lazy"
+                decoding="async"
                 className="h-16 md:h-20 w-auto max-w-[220px] object-contain mx-auto md:mx-0"
               />
             </Link>

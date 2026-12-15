@@ -27,8 +27,13 @@ export function AboutHero({
         <>
           <img
             src={backgroundImageUrl}
-            alt={title}
+            alt=""
+            width={1920}
+            height={800}
+            fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 h-[108%] w-full object-cover object-center translate-y-[3%]"
+            aria-hidden="true"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/40 to-slate-950/20" />
         </>

@@ -5,6 +5,7 @@ import { getServicesPage } from '@/lib/strapi'
 export const metadata: Metadata = {
   title: 'Frequently Asked Questions | Ritesh Arora & Associates',
   description: 'Find answers to common questions about our services, compliance, taxation, and advisory.',
+  alternates: { canonical: 'https://riteshglobalca.com/faq' },
 }
 
 export default async function FAQPage() {

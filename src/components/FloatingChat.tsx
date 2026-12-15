@@ -70,8 +70,12 @@ export function FloatingChat() {
   }
 
   const handleWhatsApp = () => {
-    const message = encodeURIComponent('Hi, I would like to know more about your services.')
-    window.open(`https://wa.me/919888466739?text=${message}`, '_blank')
+    const url = 'https://wa.me/919888466739?text=' + encodeURIComponent('Hi, I would like to know more about your services.')
+    if (typeof window !== 'undefined') {
+      window.dataLayer = window.dataLayer || []
+      window.dataLayer.push({ event: 'whatsapp_click', link_url: url })
+    }
+    window.open(url, '_blank')
   }
 
   return (

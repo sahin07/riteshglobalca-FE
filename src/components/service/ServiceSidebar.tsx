@@ -56,7 +56,7 @@ export function ServiceSidebar({ relatedServices }: ServiceSidebarProps) {
 
         {/* CTA image */}
         <div className="mb-5">
-          <img src="/images/service-details.png" alt="Get Started" className="w-32 h-auto object-contain" />
+          <img src="/images/service-details.png" alt="" width={128} height={128} loading="lazy" decoding="async" className="w-32 h-auto object-contain" aria-hidden="true" />
         </div>
 
         <h3 className="text-[20px] font-bold mb-1">Get Started Today</h3>

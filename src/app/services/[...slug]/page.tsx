@@ -37,6 +37,7 @@ import {
   subcategoryHref,
   subcategoriesForCategory,
 } from '@/lib/serviceHierarchy'
+import { canonicalAlternates, selfCanonical } from '@/lib/seo'
 
 function cardDescription(...candidates: Array<string | null | undefined>) {
   for (const value of candidates) {
@@ -100,32 +101,64 @@ async function resolvePath(segments: string[]) {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const path = `/services/${params.slug.join('/')}`
   const resolved = await resolvePath(params.slug)
   if (!resolved) {
-    return { title: 'Service Not Found | Ritesh Arora & Associates' }
+    return {
+      title: 'Service Not Found | Ritesh Arora & Associates',
+      alternates: canonicalAlternates(path),
+    }
   }
   if (resolved.kind === 'service') {
     const seo = resolved.service.seo || {}
+    const ancestors = findServiceAncestors(resolved.service, resolved.tree)
+    const canonicalPath =
+      ancestors?.module && ancestors?.category && ancestors?.subcategory
+        ? serviceHref(resolved.service.slug, {
+            moduleSlug: ancestors.module.slug,
+            categorySlug: ancestors.category.slug,
+            subcategorySlug: ancestors.subcategory.slug,
+          })
+        : path
     return {
       title: seo.metaTitle || resolved.service.title,
       description: seo.metaDescription || resolved.service.heroSubtitle,
+      alternates: canonicalAlternates(
+        canonicalPath,
+        seo.canonicalURL || seo.canonicalUrl
+      ),
     }
   }
   if (resolved.kind === 'module') {
     return {
       title: resolved.module.title,
       description: resolved.module.intro || `Explore ${resolved.module.title} services.`,
+      alternates: { canonical: selfCanonical(moduleHref(resolved.module.slug)) },
     }
   }
   if (resolved.kind === 'category') {
     return {
       title: resolved.category.title,
       description: resolved.category.intro || `Explore ${resolved.category.title}.`,
+      alternates: {
+        canonical: selfCanonical(
+          categoryHref(resolved.module.slug, resolved.category.slug)
+        ),
+      },
     }
   }
   return {
     title: resolved.subcategory.title,
     description: resolved.subcategory.intro || `Explore ${resolved.subcategory.title}.`,
+    alternates: {
+      canonical: selfCanonical(
+        subcategoryHref(
+          resolved.module.slug,
+          resolved.category.slug,
+          resolved.subcategory.slug
+        )
+      ),
+    },
   }
 }
 

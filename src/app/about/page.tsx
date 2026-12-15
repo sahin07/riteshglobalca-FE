@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getAboutPage, getStrapiMedia } from '@/lib/strapi'
+import { canonicalAlternates } from '@/lib/seo'
 
 import { AboutHero } from '@/components/AboutHero'
 import { OurStory } from '@/components/OurStory'
@@ -14,7 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!about) {
     return {
       title: 'About Us | Ritesh Arora & Associates',
-      description: 'Learn more about Ritesh Arora & Associates.'
+      description: 'Learn more about Ritesh Arora & Associates.',
+      alternates: canonicalAlternates('/about'),
     }
   }
 
@@ -24,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: seo.metaDescription || about.heroDescription,
     keywords: seo.keywords || '',
     robots: seo.metaRobots || 'index, follow',
-    alternates: seo.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined
+    alternates: canonicalAlternates('/about', seo.canonicalUrl || seo.canonicalURL),
   }
 }
 
@@ -40,7 +42,7 @@ export default async function AboutPage() {
       <AboutHero
         title={about.heroTitle}
         description={about.heroDescription}
-        backgroundImageUrl="/images/about-team.jpg"
+        backgroundImageUrl="/images/about-team.webp"
         primaryButtonText={about.heroPrimaryButtonText}
         primaryButtonLink={about.heroPrimaryButtonLink}
         secondaryButtonText={about.heroSecondaryButtonText}

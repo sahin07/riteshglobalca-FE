@@ -15,7 +15,10 @@ const SERVICES_NAV_QUERY =
   '&populate[subcategory][populate][category][fields][0]=id&populate[subcategory][populate][category][fields][1]=slug' +
   '&populate[contentBlocks][populate]=*';
 
-async function fetchAllPages(pathWithQuery: string, init: RequestInit = { next: { revalidate: 60 } }): Promise<any[]> {
+/** Longer ISR window cuts origin TTFB for repeated navigations (D18). */
+const REVALIDATE_SECONDS = 300
+
+async function fetchAllPages(pathWithQuery: string, init: RequestInit = { next: { revalidate: REVALIDATE_SECONDS } }): Promise<any[]> {
   const pageSize = 100;
   let page = 1;
   const all: any[] = [];
@@ -122,7 +125,7 @@ export interface StrapiBlogPost {
 export async function getBlogPosts(): Promise<StrapiBlogPost[]> {
   try {
     const res = await fetch(`${STRAPI_URL}/api/blog-posts?populate=*`, {
-      next: { revalidate: 60 },
+      next: { revalidate: REVALIDATE_SECONDS },
     });
 
     if (!res.ok) {
@@ -141,7 +144,7 @@ export async function getBlogPosts(): Promise<StrapiBlogPost[]> {
 export async function getBlogPostBySlug(slug: string): Promise<StrapiBlogPost | null> {
   try {
     const res = await fetch(`${STRAPI_URL}/api/blog-posts?filters[slug][$eq]=${slug}&populate=*`, {
-      next: { revalidate: 60 },
+      next: { revalidate: REVALIDATE_SECONDS },
     });
     console.log('res==>', res)
     if (!res.ok) {
@@ -184,7 +187,7 @@ export interface StrapiBlogSubscribe {
 export async function getBlogSubscribe(): Promise<StrapiBlogSubscribe | null> {
   try {
     const res = await fetch(`${STRAPI_URL}/api/blog-subscribe?populate=*`, {
-      next: { revalidate: 60 },
+      next: { revalidate: REVALIDATE_SECONDS },
     });
 
     if (!res.ok) {
@@ -545,7 +548,7 @@ export async function getServiceBySlug(slug: string): Promise<StrapiService | nu
 export async function getServicesPage(): Promise<StrapiServicesPage | null> {
   try {
     const res = await fetch(`${STRAPI_URL}/api/services-page?populate[heroBackgroundImage]=true&populate[services][populate]=*&populate[testimonials][populate]=*&populate[faqs]=*`, {
-      next: { revalidate: 60 },
+      next: { revalidate: REVALIDATE_SECONDS },
     });
 
     if (!res.ok) {
@@ -593,7 +596,7 @@ export async function getGoogleReviews(): Promise<StrapiGoogleReview[]> {
 export async function getGoogleReviewsSetting(): Promise<StrapiGoogleReviewsSetting | null> {
   try {
     const res = await fetch(`${STRAPI_URL}/api/google-reviews-setting`, {
-      next: { revalidate: 60 },
+      next: { revalidate: REVALIDATE_SECONDS },
     });
 
     if (!res.ok) {
@@ -640,7 +643,7 @@ export interface StrapiJob {
 export async function getCareerPageData(): Promise<StrapiCareerPage | null> {
   try {
     const res = await fetch(`${STRAPI_URL}/api/career?populate=*`, {
-      next: { revalidate: 60 },
+      next: { revalidate: REVALIDATE_SECONDS },
     });
     if (!res.ok) return null;
     const json = await res.json();
@@ -654,7 +657,7 @@ export async function getCareerPageData(): Promise<StrapiCareerPage | null> {
 export async function getJobs(): Promise<StrapiJob[]> {
   try {
     const res = await fetch(`${STRAPI_URL}/api/jobs?populate=*`, {
-      next: { revalidate: 60 },
+      next: { revalidate: REVALIDATE_SECONDS },
     });
     if (!res.ok) return [];
     const json = await res.json();
@@ -690,7 +693,7 @@ export interface StrapiFooter {
 export async function getFooter(): Promise<StrapiFooter | null> {
   try {
     const res = await fetch(`${STRAPI_URL}/api/footer?populate[quickLinks]=*&populate[servicesLinks]=*&populate[resourcesLinks]=*`, {
-      next: { revalidate: 60 },
+      next: { revalidate: REVALIDATE_SECONDS },
     });
     if (!res.ok) return null;
     const json = await res.json();
@@ -713,7 +716,7 @@ export interface StrapiHeader {
 export async function getHeader(): Promise<StrapiHeader | null> {
   try {
     const res = await fetch(`${STRAPI_URL}/api/header?populate[logo]=*&populate[navLinks]=*`, {
-      next: { revalidate: 60 },
+      next: { revalidate: REVALIDATE_SECONDS },
     });
     if (!res.ok) return null;
     const json = await res.json();

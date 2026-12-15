@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from './Button'
+import { withWebpRequired } from '@/lib/media'
 
 export interface HeroProps {
   title?: string
@@ -21,34 +22,25 @@ export function Hero({
   secondaryButtonLink,
   backgroundImage
 }: HeroProps) {
+  const src = backgroundImage ? withWebpRequired(backgroundImage) : undefined
+
   return (
     <section className="relative overflow-hidden flex items-center min-h-[420px] sm:min-h-[480px] md:min-h-[540px] lg:min-h-[600px]">
-      {/* Background Image */}
-      {backgroundImage && (
+      {src && (
         <>
-          {/* Ambient blurred backdrop for small screens */}
-          <div className="absolute inset-0 overflow-hidden w-[100%] h-[100%] sm:hidden">
-            <Image
-              src={backgroundImage}
-              alt=""
-              fill
-              sizes="100vw"
-              className="object-cover blur-xl opacity-40 scale-110"
-              aria-hidden="true"
-            />
-          </div>
-          {/* Main Background Image: contained on mobile to show all partners, cover on desktop */}
+          {/* priority + fetchPriority preload the LCP hero (D12); no duplicate blurred mobile copy */}
           <div className="absolute inset-0 flex items-center justify-center">
             <Image
-              src={backgroundImage}
-              alt={title || "Hero Background"}
+              src={src}
+              alt="Ritesh Arora & Associates – Chartered Accountants in Amritsar"
               fill
               sizes="100vw"
               className="object-cover object-[70%_center] sm:object-[65%_center]"
               priority
+              fetchPriority="high"
+              quality={75}
             />
           </div>
-          {/* Soft left gradient — image already has left vignette for text */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/45 to-transparent sm:from-slate-950/75 sm:via-slate-950/35 sm:to-transparent" />
         </>
       )}

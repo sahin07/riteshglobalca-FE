@@ -3,6 +3,7 @@ import { ContactHero } from '@/components/ContactHero'
 import { ContactContent } from '@/components/ContactContent'
 import { fetchContactPageData } from '@/data/strapi'
 import { resolveContactDetails } from '@/lib/contactDetails'
+import { canonicalAlternates } from '@/lib/seo'
 
 // Dynamically generate SEO Metadata using the CMS SEO fields
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,7 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!seo) {
     return {
       title: 'Contact Us | Ritesh Arora & Associates',
-      description: 'Get in touch for enquiries, service requests, or to book a consultation.'
+      description: 'Get in touch for enquiries, service requests, or to book a consultation.',
+      alternates: canonicalAlternates('/contact'),
     };
   }
 
@@ -20,9 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.metaTitle,
     description: seo.metaDescription,
     keywords: seo.keywords,
-    alternates: {
-      canonical: seo.canonicalURL || undefined
-    },
+    alternates: canonicalAlternates('/contact', seo.canonicalURL || seo.canonicalUrl),
     robots: seo.metaRobots || undefined
   };
 }

@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Terms & Conditions | Ritesh Arora & Associates',
   description:
     'Terms and conditions for using the Ritesh Arora & Associates website and professional services.',
+  alternates: { canonical: 'https://riteshglobalca.com/terms' },
 }
 
 export default function TermsPage() {

@@ -69,7 +69,7 @@ export function ProcessSection({ block }: { block: any }) {
     <section className="relative py-16 md:py-24 bg-[#0b293d] overflow-hidden text-white border-b border-slate-900">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5 pointer-events-none flex items-center justify-center">
-        <div className="w-[150%] h-[150%] opacity-20" style={{ backgroundImage: 'repeating-conic-gradient(from 0deg, transparent 0deg 10deg, rgba(255,255,255,0.1) 10deg 20deg)' }}></div>
+        <div className="bg-conic-soft w-[150%] h-[150%] opacity-20" />
       </div>
 
       <div className="relative container-prose px-4 md:px-8 mx-auto max-w-6xl">

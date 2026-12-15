@@ -427,9 +427,9 @@ export function Navbar({
         <div className="flex items-center">
           <Link href="/" className="flex flex-col items-center">
             {header?.logo?.url ? (
-              <img src={getStrapiMedia(header.logo.url) || "/logo.png"} alt="Logo" className="h-12 sm:h-16 lg:h-20 w-auto max-w-[180px] sm:max-w-none" />
+              <img src={getStrapiMedia(header.logo.url) || "/logo.webp"} alt="Ritesh Arora & Associates" width={180} height={80} className="h-12 sm:h-16 lg:h-20 w-auto max-w-[180px] sm:max-w-none" decoding="async" />
             ) : (
-              <img src="/logo.png" alt="Logo" className="h-12 sm:h-16 lg:h-20 w-auto max-w-[180px] sm:max-w-none" />
+              <img src="/logo.webp" alt="Ritesh Arora & Associates" width={180} height={80} className="h-12 sm:h-16 lg:h-20 w-auto max-w-[180px] sm:max-w-none" decoding="async" />
             )}
           </Link>
         </div>
@@ -455,9 +455,12 @@ export function Navbar({
             )}
           </button>
           <img
-            src="/images/ca-india.jpg"
+            src="/images/ca-india.webp"
             alt="CA India"
+            width={64}
+            height={32}
             className="h-8 w-auto object-contain mx-1"
+            decoding="async"
           />
           <button
             className="text-brand-dark p-2 hover:bg-gray-100 rounded-md transition-colors"
@@ -635,9 +638,12 @@ export function Navbar({
               )}
             </button>
             <img
-              src="/images/ca-india.jpg"
+              src="/images/ca-india.webp"
               alt="CA India"
+              width={80}
+              height={56}
               className="h-10 w-auto object-contain"
+              decoding="async"
             />
           </div>
         </div>

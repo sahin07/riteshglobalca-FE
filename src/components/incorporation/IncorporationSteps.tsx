@@ -37,7 +37,7 @@ export function IncorporationSteps() {
             {/* Background Pattern */}
             <div className="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-center">
                 {/* Radial lines pattern (CSS representation) */}
-                <div className="w-[200%] h-[200%] md:w-[150%] md:h-[150%] bg-[radial-gradient(circle_at_center,_transparent_0%,_#ffffff_100%)] opacity-20" style={{ backgroundImage: 'repeating-conic-gradient(from 0deg, transparent 0deg 10deg, rgba(255,255,255,0.1) 10deg 20deg)' }}></div>
+                <div className="bg-conic-soft w-[200%] h-[200%] md:w-[150%] md:h-[150%] bg-[radial-gradient(circle_at_center,_transparent_0%,_#ffffff_100%)] opacity-20" />
             </div>
 
             <div className="relative container-prose px-4 md:px-8 mx-auto max-w-4xl">

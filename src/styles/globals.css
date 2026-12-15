@@ -261,3 +261,21 @@ html, body {
   background-color: #F19020;
   background-image: none;
 }
+
+/* D19 / D20 — shared decorative + map facade styles (avoid inline style attrs) */
+.bg-conic-soft {
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 10deg,
+    rgba(255, 255, 255, 0.1) 10deg 20deg
+  );
+}
+
+.map-facade {
+  background-color: #e8eef3;
+}
+
+.map-facade-button:focus-visible {
+  outline: 2px solid #F19020;
+  outline-offset: 2px;
+}

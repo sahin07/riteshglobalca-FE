@@ -27,21 +27,16 @@ export function ServiceHero({
     <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#0b293d] sm:min-h-[320px] md:min-h-[360px]">
       <div className="absolute inset-0">
         {backgroundImage && (
-          <>
-            <div className="absolute inset-0 overflow-hidden md:hidden">
-              <img
-                src={backgroundImage}
-                alt=""
-                className="h-full w-full scale-110 object-cover opacity-40 blur-xl"
-                aria-hidden="true"
-              />
-            </div>
-            <img
-              src={backgroundImage}
-              alt="Service background"
-              className="h-full w-full object-contain object-center opacity-70 mix-blend-overlay md:object-cover"
-            />
-          </>
+          <img
+            src={backgroundImage}
+            alt=""
+            width={1920}
+            height={800}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-contain object-center opacity-70 mix-blend-overlay md:object-cover"
+            aria-hidden="true"
+          />
         )}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b293d] via-[#0b293d]/85 to-[#003B49]/70" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_rgba(241,144,32,0.16)_0%,_transparent_50%)]" />

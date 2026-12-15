@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: 'Articles | Ritesh Arora & Associates',
   description:
     'GST case law compendiums and publications from Ritesh Arora & Associates — preview and download PDFs.',
+  alternates: { canonical: 'https://riteshglobalca.com/articles' },
 }
 
 export default function ArticlesPage() {

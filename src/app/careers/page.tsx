@@ -4,12 +4,15 @@ import { ContactBanner } from '@/components/ContactBanner'
 import { getCareerPageData, getJobs } from '@/lib/strapi'
 import { Metadata } from 'next'
 import SEO from '@/components/SEO'
+import { canonicalAlternates } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   const careerData = await getCareerPageData()
+  const seo = careerData?.seo
   return {
-    title: careerData?.seo?.metaTitle,
-    description: careerData?.seo?.metaDescription,
+    title: seo?.metaTitle || 'Careers | Ritesh Arora & Associates',
+    description: seo?.metaDescription || 'Join Ritesh Arora & Associates.',
+    alternates: canonicalAlternates('/careers', seo?.canonicalURL || seo?.canonicalUrl),
   }
 }
 

@@ -30,7 +30,7 @@ export async function fetchHomepageData() {
 
   try {
     const response = await fetch(`${apiUrl}?${populateQuery}`, {
-      next: { revalidate: 60 } // Next.js 13+ Incremental Static Regeneration (ISR)
+      next: { revalidate: 300 }
     });
 
     if (!response.ok) {
@@ -63,7 +63,7 @@ export async function fetchAboutPageData() {
 
   try {
     const response = await fetch(`${baseUrl}/api/about?${populateQuery}`, {
-      next: { revalidate: 60 }
+      next: { revalidate: 300 }
     });
 
     if (!response.ok) {
@@ -95,7 +95,7 @@ export async function fetchPricingPageData() {
 
   try {
     const response = await fetch(`${baseUrl}/api/pricing?${populateQuery}`, {
-      next: { revalidate: 60 }
+      next: { revalidate: 300 }
     });
 
     if (!response.ok) {
@@ -122,7 +122,7 @@ export async function fetchNewsletterPageData() {
 
   try {
     const response = await fetch(`${baseUrl}/api/newsletter?${populateQuery}`, {
-      next: { revalidate: 60 }
+      next: { revalidate: 300 }
     });
 
     if (!response.ok) {

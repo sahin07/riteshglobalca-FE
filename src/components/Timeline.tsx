@@ -20,7 +20,7 @@ export function Timeline() {
             </div>
             <div className={idx % 2 === 0 ? 'md:order-2 pl-4' : 'md:order-1 pr-4 text-right'}>
               {/* Dot on the line */}
-              <div className="absolute left-[50%] -translate-x-1/2 w-4 h-4 rounded-full bg-white border-4 border-primary shadow-sm" style={{ marginTop: '-8px' }} />
+              <div className="absolute left-[50%] -mt-2 -translate-x-1/2 w-4 h-4 rounded-full bg-white border-4 border-primary shadow-sm" />
             </div>
           </div>
         ))}

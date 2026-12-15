@@ -1,11 +1,13 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { ServiceHero } from '@/components/ServiceHero'
+import { withWebpRequired } from '@/lib/media'
 
 export const metadata: Metadata = {
   title: 'Insights | Ritesh Arora & Associates',
   description:
     'Expert insights on GST, taxation, compliance, startups, and business advisory from Ritesh Arora & Associates.',
+  alternates: { canonical: 'https://riteshglobalca.com/insights' },
 }
 
 const DEMO_INSIGHTS = [
@@ -15,7 +17,7 @@ const DEMO_INSIGHTS = [
     date: 'Aug 12, 2026',
     excerpt:
       'A practical guide to GST eligibility, documentation, and common filing mistakes that delay registration approvals.',
-    imageSrc: '/images/blog/gst_registration_form.png',
+    imageSrc: withWebpRequired('/images/blog/gst_registration_form.png'),
     href: '/insights',
   },
   {
@@ -24,7 +26,7 @@ const DEMO_INSIGHTS = [
     date: 'Aug 5, 2026',
     excerpt:
       'From DPIIT recognition to ROC filings — the compliance checklist every founder should set up in the first 90 days.',
-    imageSrc: '/images/blog/startup_scale.png',
+    imageSrc: withWebpRequired('/images/blog/startup_scale.png'),
     href: '/insights',
   },
   {
@@ -33,7 +35,7 @@ const DEMO_INSIGHTS = [
     date: 'Jul 28, 2026',
     excerpt:
       'Key tax and structuring decisions retail brands should review before opening new locations or entering new states.',
-    imageSrc: '/images/blog/retail_success.png',
+    imageSrc: withWebpRequired('/images/blog/retail_success.png'),
     href: '/insights',
   },
   {
@@ -42,7 +44,7 @@ const DEMO_INSIGHTS = [
     date: 'Jul 18, 2026',
     excerpt:
       'Return deadlines, ITC reconciliations, and notice-response habits that keep businesses penalty-free through the year.',
-    imageSrc: '/images/blog/gst_compliance_banner.png',
+    imageSrc: withWebpRequired('/images/blog/gst_compliance_banner.png'),
     href: '/insights',
   },
   {
@@ -51,7 +53,7 @@ const DEMO_INSIGHTS = [
     date: 'Jul 9, 2026',
     excerpt:
       'How manufacturers and distributors can reduce ITC mismatches and strengthen documentation for audits.',
-    imageSrc: '/images/blog/gst_guide.png',
+    imageSrc: withWebpRequired('/images/blog/gst_guide.png'),
     href: '/insights',
   },
   {
@@ -60,7 +62,7 @@ const DEMO_INSIGHTS = [
     date: 'Jun 30, 2026',
     excerpt:
       'Director changes, capital restructuring, and registered office updates — timelines and forms you cannot miss.',
-    imageSrc: '/images/blog/hero_bg.png',
+    imageSrc: withWebpRequired('/images/blog/hero_bg.png'),
     href: '/insights',
   },
 ]
@@ -102,6 +104,10 @@ export default function InsightsPage() {
                   <img
                     src={post.imageSrc}
                     alt={post.title}
+                    width={640}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </Link>

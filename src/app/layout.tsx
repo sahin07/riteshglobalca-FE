@@ -5,31 +5,49 @@ import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { FloatingChat } from '@/components/FloatingChat'
 import { ScrollReveal } from '@/components/ScrollReveal'
+import { Analytics, GtmNoscript } from '@/components/Analytics'
 import { SharedNewsletter } from '@/components/shared/SharedNewsletter'
+import { SITE_URL } from '@/lib/seo'
 import { getServices, getMainModules, getServiceCategories, getServiceSubcategories, getBlogPosts, getHeader, getFooter, getBlogSubscribe } from '@/lib/strapi'
 
 const montserrat = Montserrat({
   subsets: ['latin'],
-  variable: '--font-montserrat'
+  variable: '--font-montserrat',
+  display: 'swap',
+  preload: true,
 })
+
+const DEFAULT_TITLE = 'Chartered Accountant in Amritsar | Ritesh Arora & Associates'
+const DEFAULT_DESCRIPTION =
+  'Trusted CA firm in Amritsar for audit, income tax, GST and company registration. Talk to Ritesh Arora & Associates today.'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Chartered Accountancy Firm in India | Ritesh Arora & Associates',
+    default: DEFAULT_TITLE,
     template: '%s | Ritesh Arora & Associates'
   },
-  description:
-    'Ritesh Arora & Associates is a multidisciplinary Chartered Accountancy firm delivering comprehensive audit, taxation, GST, company incorporation, and business advisory services.',
-  metadataBase: new URL('https://riteshglobalca.com'),
-  alternates: {
-    canonical: 'https://riteshglobalca.com'
+  description: DEFAULT_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
+  // Do NOT set a sitewide canonical here — child pages would inherit the homepage URL.
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
   },
   openGraph: {
-    title: 'Chartered Accountancy Firm in India | Ritesh Arora & Associates',
-    description:
-      'Ritesh Arora & Associates is a multidisciplinary Chartered Accountancy firm delivering comprehensive audit, taxation, GST, company incorporation, and business advisory services.',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     type: 'website',
-    url: 'https://riteshglobalca.com',
+    url: SITE_URL,
     images: [
       {
         url: '/og-image.png',
@@ -41,9 +59,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Chartered Accountancy Firm in India | Ritesh Arora & Associates',
-    description:
-      'Ritesh Arora & Associates is a multidisciplinary Chartered Accountancy firm delivering comprehensive audit, taxation, GST, company incorporation, and business advisory services.'
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION
   },
   robots: {
     index: true,
@@ -78,6 +95,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body className="font-sans bg-slate-950 text-white antialiased overflow-x-hidden">
+        <GtmNoscript />
         <div className="header-offset">
           <Navbar 
             mainModules={mainModules} 
@@ -102,6 +120,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </div>
         <FloatingChat />
         <ScrollReveal />
+        <Analytics />
       </body>
     </html>
   )

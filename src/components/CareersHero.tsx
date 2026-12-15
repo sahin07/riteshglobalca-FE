@@ -1,4 +1,5 @@
 import { StrapiCareerPage, getStrapiMedia } from '@/lib/strapi'
+import { withWebpRequired } from '@/lib/media'
 
 interface CareersHeroProps {
     data?: StrapiCareerPage | null;
@@ -7,7 +8,9 @@ interface CareersHeroProps {
 export function CareersHero({ data }: CareersHeroProps) {
     const title = data?.heroTitle || "Careers at Ritesh Arora & Associates";
     const description = data?.heroDescription || "Join our growing team of finance, audit, and compliance professionals.";
-    const bgUrl = data?.heroImage?.url ? getStrapiMedia(data.heroImage.url) : "/images/careers/careers-hero.png";
+    const bgUrl = data?.heroImage?.url
+      ? getStrapiMedia(data.heroImage.url)
+      : withWebpRequired('/images/careers/careers-hero.png')
 
     return (
         <section className="relative overflow-hidden min-h-[350px] md:min-h-[450px] flex items-center bg-[#0b293d]">
@@ -15,8 +18,13 @@ export function CareersHero({ data }: CareersHeroProps) {
             <div className="absolute inset-0">
                 <img 
                     src={bgUrl || ''} 
-                    alt={title} 
+                    alt=""
+                    width={1920}
+                    height={800}
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-full object-cover object-center mix-blend-overlay opacity-30"
+                    aria-hidden="true"
                 />
             </div>
 

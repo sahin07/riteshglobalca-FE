@@ -131,6 +131,10 @@ export function PhotoGallery({ images, title, subtitle }: PhotoGalleryProps) {
                     <img
                       src={item.url}
                       alt={item.caption || `Trusted logo ${idx + 1}`}
+                      width={640}
+                      height={512}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full select-none object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </button>

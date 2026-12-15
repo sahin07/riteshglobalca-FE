@@ -6,7 +6,8 @@ import { HIDE_BLOGS } from '@/lib/hideBlogs'
 
 export const metadata = {
   title: 'Blog | Ritesh Arora & Associates',
-  description: 'Expert advice, real-world case studies, and actionable strategies.'
+  description: 'Expert advice, real-world case studies, and actionable strategies.',
+  alternates: { canonical: 'https://riteshglobalca.com/blog' },
 }
 
 export default async function InsightsPage() {

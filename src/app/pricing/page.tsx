@@ -6,6 +6,7 @@ import { ComparisonTable } from '@/components/ComparisonTable'
 import { FAQ } from '@/components/FAQ'
 import { ReadyToStart } from '@/components/ReadyToStart'
 import { fetchPricingPageData } from '@/data/strapi'
+import { canonicalAlternates } from '@/lib/seo'
 
 // Dynamically generate SEO Metadata using the CMS SEO fields
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,7 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!seo) {
     return {
       title: 'Pricing | Ritesh Arora & Associates',
-      description: 'Transparent pricing for GST, Income Tax, and Compliance services.'
+      description: 'Transparent pricing for GST, Income Tax, and Compliance services.',
+      alternates: canonicalAlternates('/pricing'),
     };
   }
 
@@ -23,9 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.metaTitle,
     description: seo.metaDescription,
     keywords: seo.keywords,
-    alternates: {
-      canonical: seo.canonicalURL || undefined
-    },
+    alternates: canonicalAlternates('/pricing', seo.canonicalURL || seo.canonicalUrl),
     robots: seo.metaRobots || undefined
   };
 }

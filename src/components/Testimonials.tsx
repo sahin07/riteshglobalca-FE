@@ -59,7 +59,7 @@ export function Testimonials({ items }: TestimonialsProps) {
               <p className="text-slate-700 leading-relaxed text-base italic">“{t.quote}”</p>
               <div className="mt-6 flex items-center gap-3">
                 {t.authorImage ? (
-                  <img src={t.authorImage} alt={t.author} className="w-10 h-10 rounded-full object-cover bg-slate-100 flex-shrink-0" />
+                  <img src={t.authorImage} alt={t.author} width={40} height={40} loading="lazy" decoding="async" className="w-10 h-10 rounded-full object-cover bg-slate-100 flex-shrink-0" />
                 ) : (
                   <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 font-bold text-xs flex-shrink-0">
                     {initials}

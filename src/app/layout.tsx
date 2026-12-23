@@ -5,7 +5,8 @@ import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { FloatingChat } from '@/components/FloatingChat'
 import { ScrollReveal } from '@/components/ScrollReveal'
-import { Analytics, GtmNoscript } from '@/components/Analytics'
+import { Analytics } from '@/components/Analytics'
+import { GtmHeadScript, GtmNoscript } from '@/components/Gtm'
 import { SharedNewsletter } from '@/components/shared/SharedNewsletter'
 import { SITE_URL } from '@/lib/seo'
 import { getServices, getMainModules, getServiceCategories, getServiceSubcategories, getBlogPosts, getHeader, getFooter, getBlogSubscribe } from '@/lib/strapi'
@@ -87,6 +88,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={montserrat.variable} suppressHydrationWarning>
       <head>
+        <GtmHeadScript />
         <script
           dangerouslySetInnerHTML={{
             __html:

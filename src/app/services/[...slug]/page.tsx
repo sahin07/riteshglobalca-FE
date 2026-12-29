@@ -38,6 +38,10 @@ import {
   subcategoriesForCategory,
 } from '@/lib/serviceHierarchy'
 import { canonicalAlternates, selfCanonical } from '@/lib/seo'
+import { JsonLd } from '@/components/JsonLd'
+import { FaqJsonLd } from '@/components/FaqJsonLd'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
+import { serviceSchema } from '@/lib/schema'
 
 function cardDescription(...candidates: Array<string | null | undefined>) {
   for (const value of candidates) {
@@ -167,11 +171,13 @@ function ServiceDetail({
   crumbs,
   siblingServices = [],
   sharedFaqs = [],
+  canonicalPath,
 }: {
   service: StrapiService
   crumbs?: { label: string; href?: string }[]
   siblingServices?: { title: string; href: string }[]
   sharedFaqs?: SharedFaqItem[]
+  canonicalPath: string
 }) {
   const blocks = service.contentBlocks || []
   const serviceFaqs: SharedFaqItem[] = (service.faqs || [])
@@ -184,6 +190,15 @@ function ServiceDetail({
 
   return (
     <main className="min-h-screen flex flex-col bg-white">
+      <JsonLd
+        data={serviceSchema({
+          name: service.title,
+          description: service.heroSubtitle,
+          path: canonicalPath,
+        })}
+      />
+      <FaqJsonLd faqs={faqItems} />
+      <BreadcrumbJsonLd pathname={canonicalPath} />
       <ServiceHeroSection service={service} crumbs={crumbs} />
 
       {/* 2-column layout: content + sidebar */}
@@ -304,12 +319,20 @@ export default async function ServiceHierarchyPage({ params }: PageProps) {
             }),
           }))
       : []
+    const canonicalPath = ancestors
+      ? serviceHref(resolved.service.slug, {
+          moduleSlug: ancestors.module.slug,
+          categorySlug: ancestors.category.slug,
+          subcategorySlug: ancestors.subcategory.slug,
+        })
+      : serviceHref(resolved.service.slug)
     return (
       <ServiceDetail
         service={resolved.service}
         crumbs={crumbs}
         siblingServices={siblingServices}
         sharedFaqs={shared.faqs}
+        canonicalPath={canonicalPath}
       />
     )
   }
@@ -333,6 +356,7 @@ export default async function ServiceHierarchyPage({ params }: PageProps) {
         testimonials={shared.testimonials}
         googleSummary={shared.googleSummary}
         faqs={shared.faqs}
+        pathname={moduleHref(resolved.module.slug)}
       />
     )
   }
@@ -360,6 +384,7 @@ export default async function ServiceHierarchyPage({ params }: PageProps) {
         testimonials={shared.testimonials}
         googleSummary={shared.googleSummary}
         faqs={shared.faqs}
+        pathname={categoryHref(resolved.module.slug, resolved.category.slug)}
       />
     )
   }
@@ -391,6 +416,7 @@ export default async function ServiceHierarchyPage({ params }: PageProps) {
       testimonials={shared.testimonials}
       googleSummary={shared.googleSummary}
       faqs={shared.faqs}
+      pathname={subcategoryHref(resolved.module.slug, resolved.category.slug, resolved.subcategory.slug)}
     />
   )
 }

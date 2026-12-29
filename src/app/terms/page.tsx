@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { LegalPage } from '@/components/LegalPage'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions | Ritesh Arora & Associates',
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
+    <>
+    <BreadcrumbJsonLd pathname="/terms" />
     <LegalPage
       title="Terms & Conditions"
       subtitle="Please read these terms carefully before using our website or engaging our professional services."
@@ -86,10 +89,11 @@ export default function TermsPage() {
         {
           title: '11. Contact',
           paragraphs: [
-            'For questions about these Terms & Conditions, contact us at admin@riteshglobalca.com or through our Contact page.',
+            'For questions about these Terms & Conditions, use our Contact page.',
           ],
         },
       ]}
     />
+    </>
   )
 }

@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getAboutPage, getStrapiMedia } from '@/lib/strapi'
 import { canonicalAlternates } from '@/lib/seo'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 import { AboutHero } from '@/components/AboutHero'
 import { OurStory } from '@/components/OurStory'
@@ -38,6 +39,8 @@ export default async function AboutPage() {
   }
 
   return (
+    <>
+    <BreadcrumbJsonLd pathname="/about" />
     <main className="min-h-screen flex flex-col bg-[#f8f9fa]">
       <AboutHero
         title={about.heroTitle}
@@ -111,5 +114,6 @@ export default async function AboutPage() {
         />
       )}
     </main>
+    </>
   )
 }

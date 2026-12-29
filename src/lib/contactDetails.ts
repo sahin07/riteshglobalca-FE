@@ -19,7 +19,7 @@ export function resolveContactDetails(cmsData?: ContactCmsData) {
     officeAddressTitle: cmsData?.officeAddressTitle || 'Office Address',
     officeAddress: OFFICE_LOCATION.addressText,
     contactDetailsTitle: cmsData?.contactDetailsTitle || 'Contact Details',
-    email: OFFICE_LOCATION.email,
+    email: '',
     phone: OFFICE_LOCATION.phone,
     officeHoursTitle: cmsData?.officeHoursTitle || 'Office Hours',
     officeHours: OFFICE_LOCATION.officeHours,

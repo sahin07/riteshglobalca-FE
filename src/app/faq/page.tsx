@@ -1,5 +1,7 @@
 import { Metadata } from 'next'
 import { FAQ } from '@/components/FAQ'
+import { FaqJsonLd } from '@/components/FaqJsonLd'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 import { getServicesPage } from '@/lib/strapi'
 
 export const metadata: Metadata = {
@@ -41,7 +43,7 @@ export default async function FAQPage() {
     },
     {
       question: 'How do I start working with Ritesh Arora & Associates?',
-      answer: 'You can get in touch with us by filling out the contact form on our contact page, emailing us at admin@riteshglobalca.com, or calling our office. We will schedule an initial consultation to understand your requirements.'
+      answer: 'You can get in touch with us by filling out the contact form on our contact page or calling our office. We will schedule an initial consultation to understand your requirements.'
     }
   ]
 
@@ -57,6 +59,8 @@ export default async function FAQPage() {
 
   return (
     <>
+      <FaqJsonLd faqs={mergedFaqs} />
+      <BreadcrumbJsonLd pathname="/faq" />
       <main className="bg-slate-50 min-h-screen flex flex-col">
         {/* Hero Section */}
         <section className="relative overflow-hidden min-h-[350px] md:min-h-[400px] flex items-center bg-[#0b293d]">

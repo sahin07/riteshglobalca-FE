@@ -7,6 +7,8 @@ import { FAQ } from '@/components/FAQ'
 import { ReadyToStart } from '@/components/ReadyToStart'
 import { fetchPricingPageData } from '@/data/strapi'
 import { canonicalAlternates } from '@/lib/seo'
+import { FaqJsonLd } from '@/components/FaqJsonLd'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 // Dynamically generate SEO Metadata using the CMS SEO fields
 export async function generateMetadata(): Promise<Metadata> {
@@ -102,6 +104,8 @@ export default async function PricingPage() {
 
   return (
     <>
+      <FaqJsonLd faqs={faqProps.faqs} />
+      <BreadcrumbJsonLd pathname="/pricing" />
       <main className="bg-slate-50 min-h-screen flex flex-col">
         <PricingHero {...heroProps} />
         <PricingCards {...cardsProps} />

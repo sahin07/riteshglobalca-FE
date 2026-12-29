@@ -4,6 +4,8 @@ import { ServicesCardsGrid, ServiceCardItem } from '@/components/shared/Services
 import { SharedTestimonials, SharedTestimonialItem } from '@/components/shared/SharedTestimonials'
 import { SharedFAQ, SharedFaqItem } from '@/components/shared/SharedFAQ'
 import type { GoogleReviewsSummary } from '@/components/shared/GoogleReviewsBadge'
+import { FaqJsonLd } from '@/components/FaqJsonLd'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 type Crumb = { label: string; href?: string }
 
@@ -96,6 +98,7 @@ export function TaxonomyLanding({
   testimonials = [],
   googleSummary,
   faqs = [],
+  pathname,
 }: {
   eyebrow?: string
   title: string
@@ -108,8 +111,12 @@ export function TaxonomyLanding({
   testimonials?: SharedTestimonialItem[]
   googleSummary?: GoogleReviewsSummary | null
   faqs?: SharedFaqItem[]
+  pathname?: string
 }) {
   return (
+    <>
+      <FaqJsonLd faqs={faqs} />
+      {pathname ? <BreadcrumbJsonLd pathname={pathname} /> : null}
     <main className="min-h-screen bg-white">
       <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#0b293d] md:min-h-[340px]">
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b293d] via-[#0b293d]/90 to-[#003B49]" />
@@ -156,6 +163,7 @@ export function TaxonomyLanding({
         googleSummary={googleSummary}
       />
       <SharedFAQ items={faqs} />
-</main>
+    </main>
+    </>
   )
 }

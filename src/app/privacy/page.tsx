@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { LegalPage } from '@/components/LegalPage'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Ritesh Arora & Associates',
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
+    <>
+    <BreadcrumbJsonLd pathname="/privacy" />
     <LegalPage
       title="Privacy Policy"
       subtitle="This policy explains what personal information we collect, why we collect it, and how we protect it."
@@ -104,10 +107,11 @@ export default function PrivacyPage() {
         {
           title: '12. Contact',
           paragraphs: [
-            'For privacy-related questions or requests, email admin@riteshglobalca.com or reach us via the Contact page on this website.',
+            'For privacy-related questions or requests, use the Contact page on this website.',
           ],
         },
       ]}
     />
+    </>
   )
 }

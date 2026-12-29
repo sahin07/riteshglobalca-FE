@@ -8,7 +8,6 @@ export interface ServiceContactProps {
     officeAddressTitle?: string
     officeAddress?: string
     contactDetailsTitle?: string
-    email?: string
     phone?: string
     officeHoursTitle?: string
     officeHours?: string
@@ -19,7 +18,6 @@ export function ServiceContact({
     officeAddressTitle,
     officeAddress,
     contactDetailsTitle,
-    email,
     phone,
     officeHoursTitle,
     officeHours
@@ -133,7 +131,7 @@ export function ServiceContact({
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
                     {/* Left Column: Info & Map */}
-                    {(officeAddress || email || phone) && (
+                    {(officeAddress || phone) && (
                         <div className="lg:col-span-5 space-y-8">
                             <div>
                                 <h2 className="text-[28px] md:text-[36px] font-bold text-white tracking-wide leading-tight">
@@ -153,12 +151,12 @@ export function ServiceContact({
                                         </p>
                                     </div>
                                 )}
-                                {(email || phone) && (
+                                {phone && (
                                     <div>
                                         <h3 className="text-lg font-semibold text-white mb-2">{contactDetailsTitle || "Contact Details"}</h3>
                                         <p className="text-slate-300 font-light leading-relaxed text-sm md:text-base">
-                                            {email && <a href={`mailto:${email}`} className="text-brand-orange hover:text-white transition-colors block mb-1">{email}</a>}
-                                            {phone && <a href={`tel:${phone}`} className="text-brand-orange hover:text-white transition-colors block">{phone}</a>}
+                                            <a href="/contact" className="text-brand-orange hover:text-white transition-colors block mb-1">Send a message</a>
+                                            <a href={`tel:${String(phone).replace(/[^\d+]/g, '')}`} className="text-brand-orange hover:text-white transition-colors block">{phone}</a>
                                         </p>
                                     </div>
                                 )}
@@ -175,9 +173,9 @@ export function ServiceContact({
                     )}
 
                     {/* Right Column: Form Container */}
-                    <div className={`w-full rounded-[20px] p-5 sm:p-8 md:p-10 shadow-2xl bg-white ${(officeAddress || email || phone) ? "lg:col-span-7" : "lg:col-span-8 lg:col-start-3 mx-auto"}`}>
+                    <div className={`w-full rounded-[20px] p-5 sm:p-8 md:p-10 shadow-2xl bg-white ${(officeAddress || phone) ? "lg:col-span-7" : "lg:col-span-8 lg:col-start-3 mx-auto"}`}>
                         {/* Title if no left column details are provided */}
-                        {!(officeAddress || email || phone) && (
+                        {!(officeAddress || phone) && (
                             <div className="text-center mb-8">
                                 <h2 className="text-[28px] md:text-[36px] font-bold text-slate-800 tracking-wide">
                                     {title}

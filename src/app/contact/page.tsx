@@ -4,6 +4,7 @@ import { ContactContent } from '@/components/ContactContent'
 import { fetchContactPageData } from '@/data/strapi'
 import { resolveContactDetails } from '@/lib/contactDetails'
 import { canonicalAlternates } from '@/lib/seo'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 // Dynamically generate SEO Metadata using the CMS SEO fields
 export async function generateMetadata(): Promise<Metadata> {
@@ -49,7 +50,6 @@ export default async function ContactPage() {
     officeAddressTitle: contactDetails.officeAddressTitle,
     officeAddress: contactDetails.officeAddress,
     contactDetailsTitle: contactDetails.contactDetailsTitle,
-    email: contactDetails.email,
     phone: contactDetails.phone,
     officeHoursTitle: contactDetails.officeHoursTitle,
     officeHours: contactDetails.officeHours,
@@ -59,6 +59,7 @@ export default async function ContactPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd pathname="/contact" />
       <main className="bg-slate-50 min-h-screen flex flex-col">
         <ContactHero {...heroProps} />
         <ContactContent {...contentProps} />

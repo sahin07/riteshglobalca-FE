@@ -19,6 +19,7 @@ import { categoriesForModule, categoryHref } from '@/lib/serviceHierarchy'
 import { plainTextFromHtml } from '@/lib/serviceContent'
 import { selfCanonical } from '@/lib/seo'
 import { withWebpRequired } from '@/lib/media'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 const HOME_SERVICES_MODULE_SLUG = 'india-practice'
 
@@ -179,6 +180,7 @@ export default async function Page() {
 
   return (
     <>
+      <BreadcrumbJsonLd pathname="/" />
       <main className="bg-white">
         <Hero {...heroProps} />
 
@@ -247,7 +249,6 @@ export default async function Page() {
           officeAddressTitle={contactDetails.officeAddressTitle}
           officeAddress={contactDetails.officeAddress}
           contactDetailsTitle={contactDetails.contactDetailsTitle}
-          email={contactDetails.email}
           phone={contactDetails.phone}
           officeHoursTitle={contactDetails.officeHoursTitle}
           officeHours={contactDetails.officeHours}

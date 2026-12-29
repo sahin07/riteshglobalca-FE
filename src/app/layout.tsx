@@ -9,6 +9,7 @@ import { Analytics } from '@/components/Analytics'
 import { GtmHeadScript, GtmNoscript } from '@/components/Gtm'
 import { SharedNewsletter } from '@/components/shared/SharedNewsletter'
 import { SITE_URL } from '@/lib/seo'
+import { SitewideJsonLd } from '@/components/SitewideJsonLd'
 import { getServices, getMainModules, getServiceCategories, getServiceSubcategories, getBlogPosts, getHeader, getFooter, getBlogSubscribe } from '@/lib/strapi'
 
 const montserrat = Montserrat({
@@ -98,6 +99,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="font-sans bg-slate-950 text-white antialiased overflow-x-hidden">
         <GtmNoscript />
+        <SitewideJsonLd />
         <div className="header-offset">
           <Navbar 
             mainModules={mainModules} 

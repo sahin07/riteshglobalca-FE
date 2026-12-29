@@ -3,6 +3,7 @@ import clsx from 'clsx'
 import { StrapiFooter } from '@/lib/strapi'
 import { HIDE_ARTICLES, isArticleNavLink } from '@/lib/hideArticles'
 import { HIDE_BLOGS, isBlogNavLink } from '@/lib/hideBlogs'
+import { OFFICE_LOCATION, telHref } from '@/lib/officeLocation'
 
 function filterFooterLinks(links?: { id: number; label: string; url: string }[]) {
   if (!links) return links
@@ -18,11 +19,12 @@ export function Footer({ className, footer }: { className?: string, footer?: Str
   const description = footer?.description || 'We support founders, professionals, and businesses with reliable tax filing, GST, company registration, and ongoing compliance services.';
   const socialOrDefault = (value: string | undefined, fallback: string) =>
     value && value !== '#' ? value : fallback
-  const facebookUrl = socialOrDefault(footer?.facebookUrl, 'https://www.facebook.com/@RiteshAroraAssociates/')
-  const instagramUrl = socialOrDefault(footer?.instagramUrl, 'https://www.instagram.com/ritesharoraassociates')
-  const twitterUrl = socialOrDefault(footer?.twitterUrl, 'https://x.com/riteshglobalca')
-  const youtubeUrl = socialOrDefault(footer?.youtubeUrl, 'https://youtube.com/@gstupskilling')
-  const threadsUrl = socialOrDefault(footer?.threadsUrl, 'https://www.threads.com/@ritesharoraassociates')
+  const facebookUrl = socialOrDefault(footer?.facebookUrl, OFFICE_LOCATION.social.facebook)
+  const instagramUrl = socialOrDefault(footer?.instagramUrl, OFFICE_LOCATION.social.instagram)
+  const twitterUrl = socialOrDefault(footer?.twitterUrl, OFFICE_LOCATION.social.twitter)
+  const youtubeUrl = socialOrDefault(footer?.youtubeUrl, OFFICE_LOCATION.social.youtube)
+  const threadsUrl = socialOrDefault(footer?.threadsUrl, OFFICE_LOCATION.social.threads)
+  const linkedinUrl = OFFICE_LOCATION.social.linkedin
   const socialLinkClass =
     'w-9 h-9 flex items-center justify-center rounded-[6px] bg-white/10 text-white/80 hover:bg-white/20 hover:text-white transition-colors'
   const quickLinks = filterFooterLinks(footer?.quickLinks)
@@ -49,10 +51,22 @@ export function Footer({ className, footer }: { className?: string, footer?: Str
                 className="h-16 md:h-20 w-auto max-w-[220px] object-contain mx-auto md:mx-0"
               />
             </Link>
-            <p className="text-slate-300 italic font-light text-[14px] leading-relaxed max-w-[340px] mb-6 mx-auto md:mx-0">
+            <p className="text-slate-300 italic font-light text-[14px] leading-relaxed max-w-[340px] mb-4 mx-auto md:mx-0">
               {description}
             </p>
+            <address className="not-italic text-[13px] text-slate-300 leading-relaxed mb-5 mx-auto md:mx-0 max-w-[340px]">
+              <strong className="block text-white font-medium mb-1">{OFFICE_LOCATION.name}</strong>
+              {OFFICE_LOCATION.addressLines.map((line) => (
+                <span key={line} className="block">{line}</span>
+              ))}
+              <a href={telHref()} className="mt-2 inline-block text-[#F19020] hover:text-white transition-colors">
+                {OFFICE_LOCATION.phone}
+              </a>
+            </address>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={socialLinkClass}>
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.8v2.1h.05c.53-1 1.84-2.1 3.79-2.1 4.05 0 4.8 2.67 4.8 6.14V24h-4v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.07V24h-4V8.5z"/></svg>
+              </a>
               <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={socialLinkClass}>
                 <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" /></svg>
               </a>

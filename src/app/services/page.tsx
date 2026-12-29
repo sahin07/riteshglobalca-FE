@@ -7,6 +7,8 @@ import { getMainModules, getServicesPage, getStrapiMedia } from '@/lib/strapi'
 import { getSharedServicesSections } from '@/lib/sharedServicesSections'
 import { moduleHref } from '@/lib/serviceHierarchy'
 import { canonicalAlternates, safeBrochureOrContactLink } from '@/lib/seo'
+import { FaqJsonLd } from '@/components/FaqJsonLd'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
   title: 'Services | Ritesh Arora & Associates',
@@ -55,6 +57,9 @@ export default async function ServicesPage() {
     : pageData?.secondaryButtonText || 'Talk to a CA'
 
   return (
+    <>
+      <FaqJsonLd faqs={shared.faqs} />
+      <BreadcrumbJsonLd pathname="/services" />
     <main className="flex min-h-screen flex-col bg-white">
       <ServiceHero
         title={pageData?.heroTitle || 'Our Professional CA Services'}
@@ -84,5 +89,6 @@ export default async function ServicesPage() {
       />
       <SharedFAQ items={shared.faqs} />
     </main>
+    </>
   )
 }

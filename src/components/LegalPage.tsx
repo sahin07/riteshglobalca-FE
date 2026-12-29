@@ -63,11 +63,8 @@ export function LegalPage({
             <Link href="/contact" className="text-[#F19020] hover:underline">
               Contact us
             </Link>{' '}
-            or email{' '}
-            <a href="mailto:admin@riteshglobalca.com" className="text-[#F19020] hover:underline">
-              admin@riteshglobalca.com
-            </a>
             .
+
           </p>
         </div>
       </section>

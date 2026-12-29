@@ -7,7 +7,7 @@ export interface ContactContentProps {
     officeAddressTitle: string
     officeAddress: string
     contactDetailsTitle: string
-    email: string
+    email?: string
     phone: string
     officeHoursTitle: string
     officeHours: string
@@ -19,7 +19,7 @@ export function ContactContent({
     officeAddressTitle,
     officeAddress,
     contactDetailsTitle,
-    email,
+    email: _email,
     phone,
     officeHoursTitle,
     officeHours,
@@ -143,8 +143,8 @@ export function ContactContent({
                             <div>
                                 <h3 className="text-lg font-bold text-slate-900 mb-2">{contactDetailsTitle}</h3>
                                 <p className="text-slate-600 leading-relaxed">
-                                    <a href={`mailto:${email}`} className="hover:text-primary transition-colors">{email}</a><br />
-                                    <a href={`tel:${phone}`} className="hover:text-primary transition-colors">{phone}</a>
+                                    <a href="/contact#consultation-form" className="hover:text-primary transition-colors">Send a message</a><br />
+                                    <a href={`tel:${String(phone).replace(/[^\d+]/g, '')}`} className="hover:text-primary transition-colors">{phone}</a>
                                 </p>
                             </div>
                             <div>
@@ -157,7 +157,7 @@ export function ContactContent({
                     </div>
 
                     {/* Right Column: Consultation Form */}
-                    <div className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-slate-100">
+                    <div id="consultation-form" className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-slate-100">
                         <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">{formTitle}</h2>
                         <p className="text-slate-500 mb-8 whitespace-pre-line">{formDescription}</p>
 

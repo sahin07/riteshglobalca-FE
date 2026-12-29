@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { ServiceHero } from '@/components/ServiceHero'
 import { withWebpRequired } from '@/lib/media'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
   title: 'Insights | Ritesh Arora & Associates',
@@ -69,6 +70,8 @@ const DEMO_INSIGHTS = [
 
 export default function InsightsPage() {
   return (
+    <>
+    <BreadcrumbJsonLd pathname="/insights" />
     <main className="min-h-screen flex flex-col bg-white">
       <ServiceHero
         title="Insights & Success Stories"
@@ -134,5 +137,6 @@ export default function InsightsPage() {
         </div>
       </section>
 </main>
+    </>
   )
 }

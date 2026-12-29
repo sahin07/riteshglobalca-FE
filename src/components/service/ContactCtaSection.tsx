@@ -115,8 +115,8 @@ export function ContactCtaSection({ block }: ContactCtaSectionProps) {
                   </div>
                   <div>
                     <span className="text-[11px] uppercase text-white/50 block tracking-wider font-semibold">Email Us</span>
-                    <a href={`mailto:${block.email}`} className="text-white hover:text-[#F19020] transition-colors font-semibold text-[16px]">
-                      {block.email}
+                    <a href="/contact" className="text-white hover:text-[#F19020] transition-colors font-semibold text-[16px]">
+                      Send a message
                     </a>
                   </div>
                 </div>

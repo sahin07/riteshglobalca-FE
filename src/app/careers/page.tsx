@@ -5,6 +5,7 @@ import { getCareerPageData, getJobs } from '@/lib/strapi'
 import { Metadata } from 'next'
 import SEO from '@/components/SEO'
 import { canonicalAlternates } from '@/lib/seo'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 export async function generateMetadata(): Promise<Metadata> {
   const careerData = await getCareerPageData()
@@ -23,10 +24,13 @@ export default async function CareersPage() {
   ]);
 
   return (
+    <>
+    <BreadcrumbJsonLd pathname="/careers" />
     <main className="bg-white min-h-screen flex flex-col">
       <SEO seo={careerData?.seo} />
       <CareersHero data={careerData} />
       <JobOpenings jobs={jobs} />
     </main>
+    </>
   )
 }

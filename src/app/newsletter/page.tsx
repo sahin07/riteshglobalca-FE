@@ -6,6 +6,7 @@ import { getGoogleReviewsData } from '@/lib/googleReviews'
 import { ArticlePdfGrid } from '@/components/articles/ArticlePdfGrid'
 import { getArticlesPageContent, getPdfArticles } from '@/lib/articles'
 import { canonicalAlternates } from '@/lib/seo'
+import { BreadcrumbJsonLd } from '@/components/BreadcrumbJsonLd'
 
 // Dynamically generate SEO Metadata using the CMS SEO fields
 export async function generateMetadata(): Promise<Metadata> {
@@ -59,6 +60,8 @@ export default async function NewsletterPage() {
 
   if (!cmsData) {
     return (
+      <>
+      <BreadcrumbJsonLd pathname="/newsletter" />
       <main className="bg-[#f8f9fa] min-h-screen flex flex-col">
         <NewsletterPdfSection />
         <SharedTestimonials
@@ -68,6 +71,7 @@ export default async function NewsletterPage() {
           googleSummary={googleReviews.summary}
         />
       </main>
+      </>
     );
   }
 
@@ -79,6 +83,8 @@ export default async function NewsletterPage() {
   };
 
   return (
+    <>
+    <BreadcrumbJsonLd pathname="/newsletter" />
     <main className="bg-[#f8f9fa] min-h-screen flex flex-col">
       <NewsletterHero {...heroProps} />
       <NewsletterPdfSection />
@@ -89,5 +95,6 @@ export default async function NewsletterPage() {
         googleSummary={googleReviews.summary}
       />
     </main>
+    </>
   );
 }
